@@ -57,7 +57,7 @@ export function Navbar() {
                 height={100}
                 src={brand.assets.logo}
                 alt={`${brand.brand} – ${brand.name}`}
-                className="md:w-40 md:h-24 w-full"
+                className="md:w-46 md:h-20 w-full"
               />
             </Link>
 

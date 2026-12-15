@@ -13,6 +13,7 @@ export const brand = {
 
   email: "raven.armenta@gmccloan.com",
   phoneDisplay: "(818) 399-0410",
+  phoneDisplay2: "(213) 468-7373",
   phoneHref: "tel:+18183990410",
   address: {
     line1: "1350 Bayshore Hwy Ste 740",
@@ -29,13 +30,11 @@ export const brand = {
     facebook: "https://www.facebook.com/profile.php?id=61574522675929",
   },
 
-  // TODO(assets): Raven's logo and profile photo were NOT in the supplied
-  // /public folder. These still point at the template's files. Drop Raven's
-  // files into /public/img and change the paths below (nothing else needed).
+
   assets: {
-    logo: "/img/logo.png", // colour logo (white backgrounds / navbar)
-    logoWhite: "/img/logow.png", // white logo (blue gradient footer)
-    profile: "/img/dp1.png", // hero profile photo
+    logo: "/img/gmc.webp", 
+    logoWhite: "/img/gmc.webp", 
+    profile: "/img/ra3.jpeg", 
   },
 } as const;
 

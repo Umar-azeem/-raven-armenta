@@ -30,14 +30,10 @@ export function HeroSection(_props: HeroSectionProps = {}) {
     { icon: FileText, text: "Get a Quick Quote", href: "/about/contact" },
     { icon: CheckCircle, text: "Apply Today", href: "/about/contact" },
   ];
-
   const [rotate, setRotate] = useState({ x: 0, y: 0 });
-
   return (
-    <section
-      className="relative min-h-screen flex items-center justify-center overflow-hidden text-white py-10 md:py-22"
-      style={{}}
-    >
+    <section className="relative min-h-screen flex items-center justify-center overflow-hidden text-white py-10 md:py-22">
+      {/* Background image */}
       <div className="absolute inset-0 w-full h-full z-0">
         <Image
           src="/img/hero.png"
@@ -48,6 +44,7 @@ export function HeroSection(_props: HeroSectionProps = {}) {
         />
       </div>
 
+      {/* Floating blobs */}
       <motion.div
         className="absolute top-0 left-0 w-96 h-96 bg-white/10 rounded-full blur-3xl z-10"
         animate={{ x: [0, 80, 0], y: [0, -60, 0] }}
@@ -61,6 +58,7 @@ export function HeroSection(_props: HeroSectionProps = {}) {
 
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-20">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+          {/* ================= LEFT SIDE ================= */}
           <div className="text-center lg:text-left">
             <motion.h1
               className="text-5xl sm:text-6xl md:text-7xl font-extrabold leading-tight tracking-tight"
@@ -112,15 +110,15 @@ export function HeroSection(_props: HeroSectionProps = {}) {
                 your needs in California.
               </p>
             </motion.div>
+
+            {/* NMLS + Address card */}
             <motion.div
-              variants={{
-                hidden: { opacity: 0, x: -30 },
-                visible: { opacity: 1, x: 0 },
-              }}
-              transition={{ duration: 0.6, ease: "easeOut" }}
+              initial={{ opacity: 0, x: -30 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ delay: 0.4, duration: 0.6, ease: "easeOut" }}
             >
               <div className="flex flex-col items-start gap-4 px-6 py-4 bg-white/10 backdrop-blur-sm rounded-2xl border border-white/20 shadow-xl hover:bg-white/20 transition-all duration-300 hover:scale-105 hover:shadow-2xl">
-                <h1 className="flex flex-row gap-2">
+                <p className="flex flex-row gap-2">
                   <CircleUserRound
                     size={26}
                     className="text-white shrink-0 drop-shadow-lg"
@@ -129,8 +127,8 @@ export function HeroSection(_props: HeroSectionProps = {}) {
                   <span className="text-lg font-medium text-white/95 text-left">
                     NMLS ID# {brand.nmls}
                   </span>
-                </h1>
-                <p className="flex flex-row justify-center gap-2">
+                </p>
+                <p className="flex flex-row gap-2 text-left">
                   <FileText
                     size={26}
                     className="text-white shrink-0 drop-shadow-lg"
@@ -197,7 +195,7 @@ export function HeroSection(_props: HeroSectionProps = {}) {
             >
               <Link
                 href="/about/contact"
-                className="inline-flex items-center gap-3 px-10 py-4 text-lg font-semibold text-[#0042AE] bg-white rounded-full shadow-2xl hover:shadow-white/30 transition-all duration-300 hover:scale-105 active:scale-95"
+                className="group inline-flex items-center gap-3 px-10 py-4 text-lg font-semibold text-[#0042AE] bg-white rounded-full shadow-2xl hover:shadow-white/30 transition-all duration-300 hover:scale-105 active:scale-95"
                 style={{
                   transform: `rotateX(${rotate.x}deg) rotateY(${rotate.y}deg) translateZ(10px)`,
                   boxShadow: "0 20px 40px -10px rgba(0,0,0,0.4)",
@@ -212,33 +210,52 @@ export function HeroSection(_props: HeroSectionProps = {}) {
             </motion.div>
           </div>
 
-          {/* ================= RIGHT SIDE (IMAGE) ================= */}
+          {/* ================= RIGHT SIDE (HEADING + IMAGE) ================= */}
           <motion.div
-            className="relative flex justify-center lg:justify-end"
+            className="relative flex flex-col items-center lg:items-end gap-6"
             initial={{ opacity: 0, x: 40 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 0.3, duration: 0.8, ease: "easeOut" }}
           >
-            {/* glow behind image */}
-            <div className="absolute inset-0 m-auto w-3/4 h-3/4 bg-white/20 rounded-full blur-3xl" />
-
-            <motion.div
-              className="relative w-full max-w-md aspect-[4/5] p-3 bg-white/10 backdrop-blur-sm rounded-3xl border border-white/20 shadow-2xl"
-              animate={{ y: [-12, 12, -12] }}
-              transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-              style={{ transform: "perspective(1000px) rotateY(-6deg)" }}
+            {/* Heading above image */}
+            <motion.h2
+              className="w-full max-w-md text-center text-4xl sm:text-5xl font-extrabold tracking-tight"
+              initial={{ opacity: 0, y: -20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.5, duration: 0.7, ease: "easeOut" }}
+              style={{
+                textShadow:
+                  "0 10px 30px rgba(0,0,0,0.25), 0 0 20px rgba(255,255,255,0.15)",
+              }}
             >
-              <div className="relative w-full h-full rounded-2xl overflow-hidden">
-                <Image
-                  src={brand.assets.profile}
-                  alt={`${brand.name}, ${brand.title}`}
-                  fill
-                  className="object-cover"
-                  sizes="(max-width: 1024px) 100vw, 40vw"
-                  priority
-                />
-              </div>
-            </motion.div>
+              <span className="bg-clip-text text-transparent bg-gradient-to-r from-white via-blue-50 to-white">
+                Your Loan Geek
+              </span>
+            </motion.h2>
+
+            {/* Image wrapper */}
+            <div className="relative w-full max-w-md">
+              {/* glow behind image */}
+              <div className="absolute inset-0 m-auto w-3/4 h-3/4 bg-white/20 rounded-full blur-3xl" />
+
+              <motion.div
+                className="relative w-full aspect-[4/5] p-3 bg-white/10 backdrop-blur-sm rounded-3xl border border-white/20 shadow-2xl"
+                animate={{ y: [-12, 12, -12] }}
+                transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+                style={{ transform: "perspective(1000px) rotateY(-6deg)" }}
+              >
+                <div className="relative w-full h-full rounded-2xl overflow-hidden">
+                  <Image
+                    src={brand.assets.profile}
+                    alt={`${brand.name}, ${brand.title}`}
+                    fill
+                    className="object-cover"
+                    sizes="(max-width: 1024px) 100vw, 40vw"
+                    priority
+                  />
+                </div>
+              </motion.div>
+            </div>
           </motion.div>
         </div>
       </div>

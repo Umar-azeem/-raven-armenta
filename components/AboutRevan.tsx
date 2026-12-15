@@ -25,18 +25,6 @@ const icon = (d: string) => (
 
 const SLIDES: Slide[] = [
   {
-    title: "Buying a home",
-    text: "Know your budget and your options before you start touring.",
-    icon: icon("M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"),
-    image: "/img/ra2.jpg",
-  },
-  {
-    title: "Refinancing",
-    text: "Lower your payment, shorten your term, or tap your equity.",
-    icon: icon("M20 12a8 8 0 11-2.3-5.7M20 4v5h-5"),
-    image: "/img/ra1.jpg",
-  },
-  {
     title: "Down payment assistance",
     text: "Find programs that can help you get into a home sooner.",
     icon: icon("M12 3v18M16 7.5c-.6-1.3-2-2-4-2-2.4 0-4 1.1-4 2.8 0 4 8.5 1.8 8.5 6 0 1.8-1.8 3-4.5 3-2.1 0-3.7-.8-4.3-2.2",),
@@ -257,7 +245,7 @@ export default function AboutSection() {
               Personal mortgage guidance built around your goals. I help buyers,
               homeowners, and investors find clear mortgage options with support
               from someone who picks up and follows through.
-              <p >
+              <p>
                 From your first question to final approval, I make the loan
                 process easier to understand, so you always know what comes
                 next.

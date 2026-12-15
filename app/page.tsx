@@ -12,7 +12,6 @@ import Info from '@/components/info'
 import DashboardSection from '@/components/DashboardSection'
 import MortgageDashboard from '@/components/ghrap'
 import { FooterSection } from '@/components/FooterSection'
-import ImageClosure from '@/components/imagesection'
 import AboutSection from '@/components/AboutRevan'
 export default function HomePage() {
   const features = [
@@ -97,7 +96,7 @@ export default function HomePage() {
   return (
     <>
       <main>
-        <HeroSection  />
+        <HeroSection />
         <AboutSection/>
         <StatsSection />
         <Info         />
