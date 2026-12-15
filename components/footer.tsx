@@ -124,6 +124,12 @@ export function Footer() {
                 >
                   {brand.phoneDisplay}
                 </a>
+                <a
+                  href={brand.phoneHref}
+                  className="text-sm text-white/90 hover:text-white transition-colors"
+                >
+                  {brand.phoneDisplay2}
+                </a>
               </li>
               <li className="flex items-start gap-3">
                 <Mail size={16} className="text-white flex-shrink-0 mt-1" />

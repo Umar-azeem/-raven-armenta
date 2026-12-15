@@ -7,10 +7,13 @@ const StatusBar = () => {
       <div className="inline-block whitespace-nowrap custom-marquee text-white font-bold text-md tracking-wider drop-shadow-lg glow-text">
         <span>
           {[0, 1, 2, 3].map((i) => (
-            <span key={i}>
+            <span key={i} className="inline-flex items-center gap-2 ">
               Talk to {brand.name} <MoveRight className="inline-block mx-4" />{" "}
               <a href={brand.phoneHref} className="hover:underline">
                 {brand.phoneDisplay}
+              </a>
+               <a href={brand.phoneHref} className="hover:underline">
+                {brand.phoneDisplay2}
               </a>
               &nbsp;&nbsp;•&nbsp;&nbsp;
             </span>

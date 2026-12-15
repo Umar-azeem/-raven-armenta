@@ -97,6 +97,13 @@ export default function ContactPage() {
                   >
                     {brand.phoneDisplay}
                   </a>
+                  <a
+                    href={brand.phoneHref}
+                    className="text-sm text-white/90 hover:text-white transition-colors"
+                  >
+                    {brand.phoneDisplay2}
+                  </a>
+                  
                 </div>
 
                 <div className="flex items-center gap-3">
@@ -203,10 +210,10 @@ export default function ContactPage() {
                 <div className="text-xs text-gray-400 leading-relaxed border-t border-gray-100 pt-4 mt-2">
                   By providing your phone number and/or email and clicking
                   "Submit" you agree to our terms of Service and Privacy Policy
-                  and consent to receive marketing communications from {brand.name}
-                  ({brand.brand} | {brand.companyShort}) via text, call, or email, including automated messages.
-                  To opt out, reply 'STOP' to any text. Message and data rates
-                  may apply.
+                  and consent to receive marketing communications from{" "}
+                  {brand.name}({brand.brand} | {brand.companyShort}) via text,
+                  call, or email, including automated messages. To opt out,
+                  reply 'STOP' to any text. Message and data rates may apply.
                 </div>
 
                 {/* Submit Button */}

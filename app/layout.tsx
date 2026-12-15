@@ -5,7 +5,6 @@ import { Footer } from "@/components/footer";
 import { Navbar } from "@/components/navbar";
 import StatusBar from "@/components/StatusBar";
 import { brand } from "@/lib/brand";
-// Set NEXT_PUBLIC_SITE_URL to the live domain (used for Open Graph URLs).
 const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL ??
   (process.env.VERCEL_PROJECT_PRODUCTION_URL
