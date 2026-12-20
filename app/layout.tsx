@@ -5,6 +5,7 @@ import { Footer } from "@/components/footer";
 import { Navbar } from "@/components/navbar";
 import StatusBar from "@/components/StatusBar";
 import { brand } from "@/lib/brand";
+import { ScheduleProvider } from "@/components/ScheduleModal";
 const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL ??
   (process.env.VERCEL_PROJECT_PRODUCTION_URL
@@ -69,11 +70,13 @@ export default function RootLayout({
   return (
     <html lang="en" className="bg-neutral-50">
       <body className="antialiased">
-        <StatusBar />
-        <Navbar />
-        {children}
-        {process.env.NODE_ENV === "production" && <Analytics />}
-        <Footer />
+        <ScheduleProvider>
+          <StatusBar />
+          <Navbar />
+          {children}
+          {process.env.NODE_ENV === "production" && <Analytics />}
+          <Footer />
+        </ScheduleProvider>
       </body>
     </html>
   );
