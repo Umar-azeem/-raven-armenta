@@ -46,12 +46,12 @@ export function HeroSection(_props: HeroSectionProps = {}) {
 
       {/* Floating blobs */}
       <motion.div
-        className="absolute top-0 left-0 w-96 h-96 bg-white/10 rounded-full blur-3xl z-10"
+        className="absolute top-0 left-0 w-96 h-96 bg-black/10 rounded-full blur-3xl z-10"
         animate={{ x: [0, 80, 0], y: [0, -60, 0] }}
         transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }}
       />
       <motion.div
-        className="absolute bottom-0 right-0 w-96 h-96 bg-black/60 rounded-full blur-3xl z-10"
+        className="absolute bottom-0 right-0 w-96 h-96 bg-black/10 rounded-full blur-3xl z-10"
         animate={{ x: [0, -80, 0], y: [0, 60, 0] }}
         transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }}
       />
