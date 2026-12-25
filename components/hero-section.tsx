@@ -32,7 +32,7 @@ export function HeroSection(_props: HeroSectionProps = {}) {
   ];
   const [rotate, setRotate] = useState({ x: 0, y: 0 });
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden text-white py-10 md:py-22">
+    <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-[#050B18] text-white py-10 md:py-22">
       {/* Background image */}
       <div className="absolute inset-0 w-full h-full z-0">
         <Image
@@ -42,16 +42,18 @@ export function HeroSection(_props: HeroSectionProps = {}) {
           className="object-cover opacity-25"
           priority
         />
+        {/* Dark overlay keeps the light text readable over the photo */}
+        <div className="absolute inset-0 bg-gradient-to-b from-[#050B18]/80 via-[#0A1A3A]/60 to-[#050B18]/90" />
       </div>
 
       {/* Floating blobs */}
       <motion.div
-        className="absolute top-0 left-0 w-96 h-96 bg-black/10 rounded-full blur-3xl z-10"
+        className="absolute top-0 left-0 w-96 h-96 bg-[#0042AE]/30 rounded-full blur-3xl z-10"
         animate={{ x: [0, 80, 0], y: [0, -60, 0] }}
         transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }}
       />
       <motion.div
-        className="absolute bottom-0 right-0 w-96 h-96 bg-black/10 rounded-full blur-3xl z-10"
+        className="absolute bottom-0 right-0 w-96 h-96 bg-[#0042AE]/30 rounded-full blur-3xl z-10"
         animate={{ x: [0, -80, 0], y: [0, 60, 0] }}
         transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }}
       />
@@ -236,7 +238,7 @@ export function HeroSection(_props: HeroSectionProps = {}) {
             {/* Image wrapper */}
             <div className="relative w-full max-w-md">
               {/* glow behind image */}
-              <div className="absolute inset-0 m-auto w-3/4 h-3/4 bg-white/20 rounded-full blur-3xl" />
+              <div className="absolute inset-0 m-auto w-3/4 h-3/4 bg-[#0042AE]/40 rounded-full blur-3xl" />
 
               <motion.div
                 className="relative w-full aspect-[4/5] p-3 bg-white/10 backdrop-blur-sm rounded-3xl border border-white/20 shadow-2xl"
