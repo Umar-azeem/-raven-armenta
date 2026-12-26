@@ -543,9 +543,7 @@ const StepPersonalInfo = ({ data, onChange }: any) => (
         <PhoneIcon size={20} className="text-[#0042AE]" />
         <input type="tel" placeholder="Home Phone" value={data.phone} onChange={(e) => onChange("phone", e.target.value)} className="w-full p-4 rounded-full border-2 border-gray-200 focus:border-[#0042AE] focus:outline-none" />
       </div>
-      <p className="text-xs text-gray-400 mt-2">
-        By providing your phone number and/or email and clicking "Submit" you agree to our Terms of Service and Privacy Policy and consent to receive marketing communications from LHPDemoCompany via text, call, or email, including automated messages. To opt out, reply STOP to any text. Message and data rates may apply.
-      </p>
+      
     </div>
   </div>
 );
